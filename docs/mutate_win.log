@@ -4,4 +4,5 @@
 [CAUGHT ] M04 手机号 11 -> 10 位 -> V21 必红 | reference/app.js | 2 条 FAIL: [FAIL] [AC2] V21 F11 表单校验 10 位手机号被拒 | apErr='' receipt_hidden=False
 [CAUGHT ] M05 下线岗位进入下拉 -> V20 必红 | reference/app.js | 1 条 FAIL: [FAIL] [AC2] V20 F10 下线岗位不可投递 下拉不含 closed | 下拉岗位=['J-01', 'J-02', 'J-03', 'J-04', 'J-05', 'J-06', 'J-07', 'J-0
 [CAUGHT ] M06 改一个新闻编号 -> V31 必红 | data.json | 1 条 FAIL: [FAIL] [AC4] V31 sha256 与盘上文件逐位一致 | 不一致=['data.json']
-MUTATION 抓到 6/6（每条 CAUGHT = 故意改坏后 verify 正确地变红）
+MUTATION 抓到 6/6（每条 [CAUGHT] = 故意改坏后 verify 正确地变红；看的是 MISSED 与 INVALID 是否为 0）
+CAUGHT 6 / MISSED 0 / INVALID 0

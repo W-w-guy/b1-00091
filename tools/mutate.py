@@ -28,6 +28,7 @@ MUT = [
 
 def main():
     caught = 0
+    invalid = 0
     for mid, rel, old, new, desc in MUT:
         tmp = tempfile.mkdtemp(prefix="b1x_mut_")
         dst = os.path.join(tmp, "pkg")
@@ -35,6 +36,7 @@ def main():
         p = os.path.join(dst, rel)
         src = open(p, encoding="utf-8").read()
         if old not in src:
+            invalid += 1
             print("[INVALID] %s 锚点没命中: %s" % (mid, rel), flush=True)
             continue
         open(p, "w", encoding="utf-8", newline="\n").write(src.replace(old, new, 1))
@@ -46,8 +48,9 @@ def main():
             print("[CAUGHT ] %s %s | %s | %d 条 FAIL: %s" % (mid, desc, rel, len(fails), fails[0][:110]), flush=True)
         else:
             print("[MISSED ] %s %s | rc=%s" % (mid, desc, r.returncode), flush=True)
-    print("MUTATION 抓到 %d/%d（每条 CAUGHT = 故意改坏后 verify 正确地变红）" % (caught, len(MUT)), flush=True)
-    return 0 if caught == len(MUT) else 1
+    print("MUTATION 抓到 %d/%d（每条 [CAUGHT] = 故意改坏后 verify 正确地变红；看的是 MISSED 与 INVALID 是否为 0）" % (caught, len(MUT)), flush=True)
+    print("CAUGHT %d / MISSED %d / INVALID %d" % (caught, len(MUT) - caught - invalid, invalid), flush=True)
+    return 0 if (caught == len(MUT) and invalid == 0) else 1
 
 
 if __name__ == "__main__":

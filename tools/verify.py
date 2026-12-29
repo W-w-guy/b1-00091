@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""verify.py — 34 条断言（[ACn] 锚点），专家版（集团官网）"""
+"""verify.py — 35 条断言（[ACn] 锚点），专家版（集团官网）"""
 import os, sys, json, re, time, shutil, tempfile, socket, threading, functools
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 
@@ -368,12 +368,28 @@ def ac5():
           "keywords=%d 个 交集=%s" % (len(kw_self), hits))
 
 
+def lf_check():
+    bad = []
+    for root, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in ("__pycache__", ".pytest_cache", "dist", ".git") and not d.startswith("_")]
+        for fn in sorted(files):
+            if os.path.splitext(fn)[1] not in (".py", ".md", ".json", ".js", ".html", ".css", ".txt", ".yml", ".yaml"):
+                continue
+            p = os.path.join(root, fn)
+            b = open(p, "rb").read()
+            if b"\r" in b:
+                bad.append(os.path.relpath(p, ROOT).replace(os.sep, "/"))
+    check("AC1", "V35", "文本交付文件纯 LF（无 CR 字节）", len(bad) == 0,
+          "含 CR 文件=%s 共 %d 个" % (bad[:5], len(bad)))
+
+
 def main():
     ac1()
     ac2()
     ac3()
     ac4()
     ac5()
+    lf_check()
     npass = sum(1 for s, _, _ in RESULTS if s == "PASS")
     nfail = sum(1 for s, _, _ in RESULTS if s == "FAIL")
     nskip = sum(1 for s, _, _ in RESULTS if s == "SKIP")

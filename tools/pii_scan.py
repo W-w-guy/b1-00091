@@ -5,7 +5,8 @@
 import os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SKIP_DIRS = {"__pycache__", ".pytest_cache", "dist", ".git", "docs"}
+import pack as _P  # 排除清单单一来源：目录过滤只定义在 pack.py
+EXTRA_SKIP = {"docs"}
 TEXT_EXT = {".py", ".md", ".json", ".js", ".html", ".css", ".txt", ".yml", ".yaml"}
 # 样例字符串用拼接，避免本文件自己被命中
 PHONE = re.compile(r"(?<!\d)1[3-9]\d{9}(?!\d)")
@@ -18,7 +19,7 @@ def main():
     scanned = 0
     hits = []
     for root, dirs, files in os.walk(ROOT):
-        dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith("_")]
+        dirs[:] = [d for d in dirs if d not in (_P.SKIP_DIRS | EXTRA_SKIP) and not d.startswith("_")]
         for fn in files:
             if os.path.splitext(fn)[1] not in TEXT_EXT:
                 continue

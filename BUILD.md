@@ -11,7 +11,7 @@
 
 ## 自检
 
-- `python tools/verify.py`：34 条断言（AC1 四部分齐全 / AC2 可启动与 14 条功能点 / AC3 rubric / AC4 来源 / AC5 场景不重复）
+- `python tools/verify.py`：35 条断言（AC1 四部分齐全 / AC2 可启动与 14 条功能点 / AC3 rubric / AC4 来源 / AC5 场景不重复）
 - `python -m pytest tests -q`
 - `python tools/mutate.py`：6 处变异，每处改坏后 verify 必须变红
-- `python tools/inject.py`：4 处注入，交付物坏了 verify 必须变红
+- `python tools/inject.py`：5 处注入，交付物坏了 verify 必须变红

@@ -49,7 +49,7 @@ def main():
     zp = os.path.join(dist, PKG + ".zip")
     with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED) as z:
         for rel in allf:
-            zi = zipfile.ZipInfo(PKG + "/" + rel, date_time=(2026, 3, 2, 0, 0, 0))
+            zi = zipfile.ZipInfo(rel, date_time=(2026, 3, 2, 0, 0, 0))
             zi.compress_type = zipfile.ZIP_DEFLATED
             zi.external_attr = 0o644 << 16
             z.writestr(zi, open(os.path.join(ROOT, rel), "rb").read())
